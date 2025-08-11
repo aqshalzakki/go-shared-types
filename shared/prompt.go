@@ -1,6 +1,6 @@
 package shared
 
-type Prompt struct {
+type ItineraryPrompt struct {
 	From         string   `form:"from" json:"from"`
 	Destination  string   `form:"destination" json:"destination"`
 	Duration     int      `form:"duration" json:"duration"`
@@ -12,5 +12,5 @@ type Prompt struct {
 }
 
 type PromptRequest struct {
-	Prompt Prompt `form:"prompt" json:"prompt"`
+	Prompt ItineraryPrompt `form:"prompt" json:"prompt"`
 }
