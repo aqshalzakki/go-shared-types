@@ -10,3 +10,16 @@ type ItineraryPrompt struct {
 	ActivityTime []string `form:"activity_time" json:"activity_time" validate:"required"`
 	Budget       int      `form:"budget" json:"budget" validate:"required"`
 }
+
+func GenerateItineraryPromptExample() ItineraryPrompt {
+	return ItineraryPrompt{
+		From:         "New York",
+		Destination:  "Los Angeles",
+		Duration:     7,
+		Adults:       2,
+		Childs:       1,
+		Type:         "beach",
+		ActivityTime: []string{"morning", "afternoon", "evening"},
+		Budget:       2000,
+	}
+}
