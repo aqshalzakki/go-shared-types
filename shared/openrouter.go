@@ -43,3 +43,52 @@ type OpenRouterError struct {
 		Code    int    `json:"code"`
 	} `json:"error"`
 }
+
+func GenerateOpenRouterResponseExample() OpenRouterResponse {
+	return OpenRouterResponse{
+		Id:       "example-id",
+		Provider: "openrouter",
+		Model:    "example-model",
+		Object:   "chat.completion",
+		Created:  1234567890,
+		Choices: []struct {
+			Logprobs           interface{} `json:"logprobs"`
+			FinishReason       string      `json:"finish_reason"`
+			NativeFinishReason string      `json:"native_finish_reason"`
+			Index              int         `json:"index"`
+			Message            struct {
+				Role      string      `json:"role"`
+				Content   string      `json:"content"`
+				Refusal   interface{} `json:"refusal"`
+				Reasoning interface{} `json:"reasoning"`
+			} `json:"message"`
+		}{
+			{
+				Logprobs:           nil,
+				FinishReason:       "stop",
+				NativeFinishReason: "stop",
+				Index:              0,
+				Message: struct {
+					Role      string      `json:"role"`
+					Content   string      `json:"content"`
+					Refusal   interface{} `json:"refusal"`
+					Reasoning interface{} `json:"reasoning"`
+				}{
+					Role:      "assistant",
+					Content:   "This is a response from the AI model.",
+					Refusal:   nil,
+					Reasoning: nil,
+				},
+			},
+		},
+		Usage: struct {
+			PromptTokens     int `json:"prompt_tokens"`
+			CompletionTokens int `json:"completion_tokens"`
+			TotalTokens      int `json:"total_tokens"`
+		}{
+			PromptTokens:     10,
+			CompletionTokens: 20,
+			TotalTokens:      30,
+		},
+	}
+}
